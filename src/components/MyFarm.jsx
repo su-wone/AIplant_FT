@@ -61,6 +61,30 @@ const DayCounter = styled.div`
   font-weight: bold;
 `;
 
+const DeleteButton = styled.button`
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ff6b6b;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.9);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  z-index: 3;
+  padding: 0;
+
+  &:hover {
+    background: #ff4b4b;
+  }
+`;
+
 const ButtonContainer = styled.div`
   display: flex;
   gap: 8px;
@@ -133,6 +157,14 @@ const MyFarm = () => {
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   };
 
+  const handleDelete = (index) => {
+    if (!window.confirm('정말 이 식물을 삭제하시겠습니까?')) return;
+    const updated = [...plants];
+    updated.splice(index, 1);
+    setPlants(updated);
+    localStorage.setItem('plants', JSON.stringify(updated));
+  };
+
   const handleWatering = (index) => {
     const updatedPlants = [...plants];
     updatedPlants[index] = {
@@ -156,6 +188,7 @@ const MyFarm = () => {
 
         cards.push(
           <Card key={i}>
+            <DeleteButton onClick={() => handleDelete(i)}>×</DeleteButton>
             <DayCounter>D+{daysFromRegister}</DayCounter>
             <PlantImage src={plant.image} alt="Plant" />
             <ButtonContainer>
@@ -185,9 +218,16 @@ const MyFarm = () => {
     return cards;
   };
 
+  const Title = styled.h1`
+    text-align: center;
+    margin: 8px 0 0;
+    font-size: 20px;
+    color: #213547;
+  `;
+
   return (
     <Container>
-      <h1>내 농장</h1>
+      <Title>내 농장</Title>
       <Grid>
         {renderCards()}
       </Grid>
