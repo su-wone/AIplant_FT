@@ -3,11 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import styled from '@emotion/styled';
 
 const Container = styled.div`
-  max-width: 600px;
+  max-width: 454px;
   width: 100%;
   margin: 0 auto;
   padding: 16px;
   box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(33,53,71,0.06);
 `;
 
 const Form = styled.form`
