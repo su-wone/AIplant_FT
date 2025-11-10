@@ -3,25 +3,9 @@ import styled from '@emotion/styled';
 
 const Container = styled.div`
   width: 100%;
-  max-width: 454px;
-  margin: auto;
-  padding: 18px;
+  margin: 0 auto;
+  padding: 16px;
   box-sizing: border-box;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-
-  @media (max-width: 454px) {
-    width: 100%;
-    padding: 14px;
-    border-radius: 0;
-    box-shadow: none;
-    min-height: 100vh;
-  }
 `;
 
 const Grid = styled.div`
